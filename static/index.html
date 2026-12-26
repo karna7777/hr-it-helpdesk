@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskbuddy · HR &amp; IT helpdesk</title>
+  <link rel="icon" href="/buddy.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
+    <symbol id="employee" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.5 16q3.5-4 7 0M15 11h3m-3 4h2"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M4 5h16q1 0 1 1v4a2 2 0 0 0 0 4v4q0 1-1 1H4q-1 0-1-1v-4a2 2 0 0 0 0-4V6q0-1 1-1zM15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="/buddy.svg" alt="" width="41">Deskbuddy</div>
+    <span class="tag">HR &amp; IT helpdesk</span>
+    <button id="reset"><svg><use href="#plus"/></svg>New chat</button>
+  </header>
+  <main>
+    <section id="welcome">
+      <img src="/buddy.svg" width="112" alt="">
+      <h1>How can I help?</h1>
+      <p>Ask about company policies, check leave or get IT support.</p>
+      <div id="ideas">
+        <button><svg><use href="#calendar"/></svg>How much annual leave do I get?</button>
+        <button><svg><use href="#lock"/></svg>How do I reset my password?</button>
+        <button><svg><use href="#employee"/></svg>How many leave days does E102 have left?</button>
+        <button><svg><use href="#ticket"/></svg>Open a ticket for my VPN</button>
+      </div>
+    </section>
+    <section id="chat" aria-label="Conversation" aria-live="polite" hidden></section>
+  </main>
+  <footer>
+    <div id="notice" role="status"></div>
+    <form>
+      <input type="text" aria-label="Your question" placeholder="Ask an HR or IT question…" maxlength="500" autocomplete="off" required>
+      <button id="speak" type="button" title="Record a voice question"><svg><use href="#mic"/></svg><span>Speak</span></button>
+      <button id="send" type="submit" aria-label="Send question"><svg><use href="#arrow"/></svg></button>
+    </form>
+    <small>Demo data only. Please keep personal details out of chat.</small>
+  </footer>
+</body>
+</html>
