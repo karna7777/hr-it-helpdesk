@@ -1,0 +1,44 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_admin_demo}
+      HELPDESK_PASSWORD: ${HELPDESK_PASSWORD:-local_app_demo}
+      READER_PASSWORD: ${READER_PASSWORD:-local_reader_demo}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "helpdesk", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  mcp:
+    build: .
+    command: python employee_server.py
+    environment:
+      PGHOST: db
+      PGDATABASE: helpdesk
+      PGUSER: employee_reader
+      PGPASSWORD: ${READER_PASSWORD:-local_reader_demo}
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8765}:8000"
+    environment:
+      PGHOST: db
+      PGDATABASE: helpdesk
+      PGUSER: helpdesk_app
+      PGPASSWORD: ${HELPDESK_PASSWORD:-local_app_demo}
+      MCP_URL: http://mcp:8000/mcp
+    depends_on:
+      db:
+        condition: service_healthy
+      mcp:
+        condition: service_started
+volumes:
+  data:
